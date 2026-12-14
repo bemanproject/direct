@@ -23,14 +23,12 @@ heap allocation both of those approaches require. It complements, and does not r
 
 ## Motivation
 
-The pimpl idiom hides an implementation type behind a stable ABI boundary by storing it
-indirectly and forward-declaring it in the header. Today this is done with
-`std::unique_ptr<Impl>`, which works but gives up value semantics (no copy, pointer
-identity, an avoidable null state) unless the author hand-writes deep-copy logic.
-`std::indirect<T>` (P3019) fixes exactly that: value semantics, deep copy, no null state
-in the public API. But `indirect<T>` still heap-allocates its pointee on every
-construction — it trades a hand-written deep-copy for a standard vocabulary type, not for
-a cheaper pimpl.
+The pimpl idiom hides an implementation type by forward-declaring it in the public
+header. A `std::unique_ptr<Impl>` member keeps the containing object's size independent
+of `Impl`, and authors can provide value semantics by writing deep-copy operations.
+`std::indirect<T>` (P3019) provides deep copy and allocates storage for the contained
+object during value construction. Moving an `indirect` can transfer ownership of that
+storage.
 
 For hot-path types where the cost of pimpl is already a concern (small objects
 constructed frequently, e.g. per-frame handles, per-request contexts), developers have
@@ -309,14 +307,27 @@ Conditional triviality and the `swap`/`hash` questions are revisited under
 | | `unique_ptr<T>` pimpl | `indirect<T>` | `direct<T, Size, Align>` |
 | --- | --- | --- | --- |
 | Storage | heap | heap | inline |
-| Allocation per construction | yes | yes | no |
+| Storage allocation on value construction | yes | yes | no |
 | Value semantics (copy) | manual | automatic | automatic |
-| Move | pointer swap | pointer swap (usually) | invokes `T`'s move ctor |
+| Move construction | transfers pointer | transfers storage (default allocator) | invokes `T`'s move constructor |
 | Valueless state after move | n/a (nullable by design) | yes | no |
 | `T` may be incomplete in header | yes | yes | yes |
 | `T` may refer to itself | yes | yes | no |
 | Requires explicit `Size`/`Align` | no | no | yes |
 | `constexpr`-friendly | no | yes (allocator-dependent) | no |
+
+### Performance trade-offs
+
+Inline storage removes the holder's allocation on construction and copy. It places the
+contained object within the widget, so reading it needs no pointer load from the
+holder. The reservation increases the widget's size compared with a pointer-sized pimpl,
+and moving the widget moves its contained value. The balance depends on the payload,
+reservation, access pattern and frequency of moves.
+
+The reference implementation benchmarks construction, copying, moving, access and
+container workloads using an exact-fit, allocation-free payload. The suite includes both
+header-visible and opaque widgets, and varies linkage and interprocedural optimization
+to expose the effect of build configuration. See the [benchmark methodology](../benchmarks/README.md).
 
 ### Recursive `T`
 
