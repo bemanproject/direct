@@ -23,6 +23,12 @@ option(
     ${PROJECT_IS_TOP_LEVEL}
 )
 
+option(
+    BEMAN_DIRECT_BUILD_BENCHMARKS
+    "Enable building benchmarks. Default: OFF. Values: { ON, OFF }."
+    OFF
+)
+
 # for find of beman_install_library and configure_build_telemetry
 include(infra/cmake/beman-install-library.cmake)
 include(infra/cmake/BuildTelemetryConfig.cmake)
@@ -43,11 +49,18 @@ add_subdirectory(include/beman/direct)
 beman_install_library(beman.direct TARGETS beman.direct)
 configure_build_telemetry()
 
-if(BEMAN_DIRECT_BUILD_TESTS)
+if(BEMAN_DIRECT_BUILD_TESTS OR BEMAN_DIRECT_BUILD_BENCHMARKS)
     enable_testing()
+endif()
+
+if(BEMAN_DIRECT_BUILD_TESTS)
     add_subdirectory(tests/beman/direct)
 endif()
 
 if(BEMAN_DIRECT_BUILD_EXAMPLES)
     add_subdirectory(examples)
+endif()
+
+if(BEMAN_DIRECT_BUILD_BENCHMARKS)
+    add_subdirectory(benchmarks)
 endif()
