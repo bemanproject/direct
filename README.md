@@ -80,6 +80,12 @@ ctest --preset appleclang-release --output-on-failure
 See `CONTRIBUTING.md` for the full list of `BEMAN_DIRECT_*` CMake options and for
 additional verification configurations.
 
+### Benchmarks
+
+Enable `BEMAN_DIRECT_BUILD_BENCHMARKS` to compare inline storage with heap-backed
+pimpls. See the [benchmark guide](benchmarks/README.md) for release build commands
+and workload details.
+
 ### Vendoring the headers
 
 `beman.direct` is header-only, so copying the `include/` directory into a C++

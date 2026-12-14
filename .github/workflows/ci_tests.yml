@@ -37,6 +37,16 @@ jobs:
           {"preset": "msvc-release", "runner": "windows-latest"}
         ]
 
+  benchmark-smoke:
+    runs-on: ubuntu-latest
+    container: ghcr.io/bemanproject/infra-containers-gcc:latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Test benchmark scripts
+        run: python3 -m unittest discover -s benchmarks -p 'test_*.py'
+      - name: Build and run benchmark variants
+        run: benchmarks/bench_variants.sh gcc-release --smoke --runs 2
+
   build-and-test:
     uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-build-and-test.yml@1.7.6
     with:
@@ -185,7 +195,7 @@ jobs:
       port_name: beman-direct
 
   create-issue-when-fault:
-    needs: [preset-test, build-and-test]
+    needs: [preset-test, benchmark-smoke, build-and-test]
     if: failure() && github.event_name == 'schedule'
     permissions:
       contents: read

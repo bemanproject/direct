@@ -124,6 +124,11 @@ cmake -LH -S . -B build | grep "BEMAN_DIRECT" -C 2
 Enable building tests and test infrastructure. Default: `ON`.
 Values: `{ ON, OFF }`.
 
+### `BEMAN_DIRECT_BUILD_BENCHMARKS`
+
+Builds the optional pimpl benchmarks and registers their smoke tests in CTest.
+Defaults to `OFF`. See [benchmark commands and methodology](benchmarks/README.md).
+
 ### `BEMAN_DIRECT_BUILD_EXAMPLES`
 
 Enable building examples. Default: `ON`. Values: `{ ON, OFF }`.

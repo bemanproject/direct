@@ -8,6 +8,18 @@
       "cmake_args": {
         "INSTALL_GTEST": "OFF"
       }
+    },
+    {
+      "name": "nanobench",
+      "package_name": "nanobench",
+      "git_repository": "https://github.com/martinus/nanobench.git",
+      "git_tag": "b709728dba4df0356d467abfb0ba20781a8031c0"
+    },
+    {
+      "name": "beman.indirect",
+      "package_name": "beman.indirect",
+      "git_repository": "https://github.com/bemanproject/indirect.git",
+      "git_tag": "f0cdbcbceebf6c35c7e2979615a17e62af749ec9"
     }
   ]
 }
