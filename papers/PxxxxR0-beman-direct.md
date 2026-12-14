@@ -10,7 +10,9 @@
 | Reply-to: | [Arthur Ozga](mailto:aozgaa@gmail.com) |
 
 A reference implementation is available as
-[beman.direct](https://github.com/bemanproject/direct).
+[beman.direct](https://github.com/bemanproject/direct). It includes benchmarks
+comparing implementations defined in the header with pimpl patterns that
+forward-declare the implementation type and use inline or heap storage.
 
 ## Abstract
 
@@ -181,12 +183,11 @@ rejected as unimplementable in any useful sense
 proposal follows that convention rather than inventing a stronger guarantee it could
 not honor.
 
-An implementation is free to improve the message a violation produces, and the
-reference implementation does so, since the diagnostics that arise naturally — from
-`sizeof` on an incomplete type, or from `std::launder` — name neither `direct` nor the
-member at fault. That is quality of implementation. It is not a guarantee this
-proposal makes, and no program should depend on the wording or on a violation being
-caught at all.
+An implementation is free to improve the message a violation produces, since the
+diagnostics that arise naturally — from `sizeof` on an incomplete type or from
+`std::launder` — name neither `direct` nor the member at fault. That is quality of
+implementation. It is not a guarantee this proposal makes, and no program should
+depend on the wording or on a violation being caught at all.
 
 This is a real limitation, not merely a formality. The natural way to expose a
 pimpl'd implementation is a one-line accessor in the header:
@@ -323,11 +324,6 @@ contained object within the widget, so reading it needs no pointer load from the
 holder. The reservation increases the widget's size compared with a pointer-sized pimpl,
 and moving the widget moves its contained value. The balance depends on the payload,
 reservation, access pattern and frequency of moves.
-
-The reference implementation benchmarks construction, copying, moving, access and
-container workloads using an exact-fit, allocation-free payload. The suite includes both
-header-visible and opaque widgets, and varies linkage and interprocedural optimization
-to expose the effect of build configuration. See the [benchmark methodology](../benchmarks/README.md).
 
 ### Recursive `T`
 
