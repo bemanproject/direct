@@ -34,5 +34,10 @@ repos:
       - id: beman-tidy
         args: [".", "--verbose", "--require-all"]
 
+  - repo: https://github.com/ptsouchlos/embd-pre-commit
+    rev: v0.5.0
+    hooks:
+      - id: embd-status
+        always_run: true
 
-exclude: 'cookiecutter/|infra/|port/'
+exclude: 'copier/|infra/|port/'
