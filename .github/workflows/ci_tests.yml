@@ -45,7 +45,7 @@ jobs:
         run: benchmarks/bench_variants.sh gcc-release --smoke --runs 2
 
   build-and-test:
-    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-build-and-test.yml@1.7.3
+    uses: bemanproject/infra-workflows/.github/workflows/reusable-beman-build-and-test.yml@1.7.6
     with:
       matrix_config: >
         {
