@@ -106,6 +106,17 @@ ctest --test-dir build
 The file `./lockfile.json` configures the list of dependencies and versions that will be
 acquired by FetchContent.
 
+## Refresh shared project files
+
+`.copier-answers.yml` records the [Beman exemplar](https://github.com/bemanproject/exemplar)
+template revision and the answers used to render it for this repository. From a clean
+checkout, preview the latest template changes with `copier update --vcs-ref=HEAD --pretend`.
+Run `copier update --vcs-ref=HEAD` to apply them, then review the diff and resolve conflicts.
+
+The [Beman infra](https://github.com/bemanproject/infra) files under `infra/` are tracked
+by `infra/.embd`. Refresh them with `embd update infra`. The `embd-status` pre-commit
+hook checks the vendored files against the manifest.
+
 ## Project-specific configure arguments
 
 Project-specific options are prefixed with `BEMAN_DIRECT`.

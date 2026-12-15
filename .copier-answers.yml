@@ -1,0 +1,16 @@
+# SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception
+# Standard answers and internal state managed by Copier
+# _src_path is pinned to upstream so 'copier update' works even when the
+# project was copied from a local checkout.
+_commit: v2.4.1-33-ga629e46
+_src_path: gh:bemanproject/exemplar
+description: Inline-storage pimpl vocabulary type
+maintainer: aozgaa
+minimum_cpp_build_version: '20'
+paper: PxxxxR0
+project_name: direct
+unit_test_library: gtest
+# Hidden variables manually tracked because 'when: false' omits them from _copier_answers
+owner: "bemanproject"
+ci_tests_cron: "30 16 * * 4"
+pre_commit_update_cron: "34 16 * * 6"
